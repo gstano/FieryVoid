@@ -2248,6 +2248,7 @@ spl_autoload_register(
                 'neutronburst' => '/server/model/weapons/specialWeapons.php',
                 'neutroncannon' => '/server/model/weapons/customDevelopment.php',
                 'neutronlaser' => '/server/model/weapons/lasers.php',
+                'newchaff' => '/server/model/weapons/customNexus.php',
                 'nexusacids' => '/server/model/weapons/customNexus.php',
                 'nexusadvkineticboxlauncher' => '/server/model/weapons/customNexus.php',
                 'nexusantifighterlauncher' => '/server/model/weapons/customNexus.php',

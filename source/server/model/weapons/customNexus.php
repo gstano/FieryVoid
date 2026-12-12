@@ -1950,6 +1950,158 @@ class NexusRangedBoltTorpedo extends Weapon{
 
 
 
+
+/*Chaff Launcher
+intercepts all weapon fire (directed at self) from HEX (including uninterceptable weapons).
+Done as: kind of offensive mode - player needs to pick hex to fire at. Animated as kind of EMine. 
+All appropriate fire orders will get an interception set up before other intercepts are declared.
+If weapon is left to its own devices it will simply provide a single interception
+Can also target the hex a ballistic weapon was LAUNCHED from - interception is then applied to
+ballistic fire launched from that hex at the Chaff-launching ship, even if the launcher has since moved.
+*/
+class NewChaff extends Weapon{
+        public $name = "NewChaff";
+        public $displayName = "Chaff Launcher";
+		public $iconPath = "NexusChaffLauncher.png";
+	
+    public $animation = "ball";
+    public $animationColor = array(75, 250, 90);    	
+    public $animationExplosionScale = 0.5;
+	public $noProjectile = true; //Marker for front end to make projectile invisible for weapons that shouldn't have one.  
+
+        public $ballistic = false;
+        public $hextarget = true; //can now target an empty hex (ballistic launch point) - ship targets are still accepted and converted below, as Plasma Web does
+        public $hidetarget = false;
+        public $priority = 1; //to show effect quickly
+        public $uninterceptable = true; //just so nothing tries to actually intercept this weapon
+        public $doNotIntercept = true; //do not intercept this weapon, period
+		public $canInterceptUninterceptable = true; //able to intercept shots that are normally uninterceptable, eg. Lasers
+	protected $autoHit = true; //To show 100% hit chance in front end.        
+	public $useOEW = false; //not important, really	    
+        
+        public $loadingtime = 1; // 1 / turn
+		public $range = 100; //let's put maximum range here, but generous one
+        public $rangePenalty = 0;
+        public $fireControl = array(100, 100, 100); // fighters, <mediums, <capitals; just so the weapon is targetable
+		public $intercept = 2; //intercept rating -2	    
+	    
+	public $firingMode = 'Chaff Launcher'; //firing mode - just a name essentially
+	public $firingModes = array(
+			1 => "Chaff Launcher",
+	);
+		public $damageType = "Standard"; //MANDATORY (first letter upcase) actual mode of dealing damage (Standard, Flash, Raking, Pulse...) - overrides $this->data["Damage type"] if set!
+    	public $weaponClass = "Particle"; //not important really
+	 
+
+        function __construct($armour, $maxhealth, $powerReq, $startArc, $endArc){
+		        //maxhealth and power reqirement are fixed; left option to override with hand-written values
+            if ( $maxhealth == 0 ) $maxhealth = 2;
+            if ( $powerReq == 0 ) $powerReq = 1;
+            parent::__construct($armour, $maxhealth, $powerReq, $startArc, $endArc);
+        }
+		
+		public function setSystemDataWindow($turn){
+            parent::setSystemDataWindow($turn);
+            $this->data["Special"] = "Fired at hex. Will apply interception to all fire from target hex to chaff-protected ship.";
+            $this->data["Special"] .= "<br>For Ballistic weapons, target hex from where shot was launched.";
+            $this->data["Special"] .= "<br>Will affect uninterceptable weapons.";
+            $this->data["Special"] .= "<br>Does not affect units with Advanced Sensors.";
+        }
+        
+	//hit chance always 100 - so it always hits and is correctly animated
+	public function calculateHitBase($gamedata, $fireOrder)
+	{
+		$fireOrder->needed = 100; //auto hit!
+		$fireOrder->updated = true;
+
+		//Determine target hex: either the targeted unit's position (original behaviour) or the hex picked directly.
+		if ($fireOrder->targetid != -1) {
+			$targetShip = $gamedata->getShipById($fireOrder->targetid);
+			$pos = $targetShip->getHexPos();
+			$fireOrder->x = $pos->q;
+			$fireOrder->y = $pos->r;
+			$fireOrder->targetid = -1; //correct the error - retarget at hex, affects animation/firing log
+			$fireOrder->calledid = -1; //just in case
+		}
+		$targetHex = new OffsetCoordinate($fireOrder->x, $fireOrder->y);
+
+		//while we're at it - we may add appropriate interception orders!
+		//Check ALL ships, not just those currently on the hex - a ballistic launcher may have moved away since launch.
+		foreach ($gamedata->ships as $affectedShip) {
+			if ($affectedShip->isDestroyed()) continue;
+			if ($affectedShip->hasSpecialAbility("AdvancedSensors")) continue; //Advanced Sensors are immune to Young defensive systems...
+
+			$allOrders = $affectedShip->getAllFireOrders($gamedata->turn);
+			foreach ($allOrders as $subOrder) {
+				if ($subOrder->targetid != $fireOrder->shooterid) continue; //only fire at the protected unit is affected
+
+				//Find where this shot comes from (same logic as Plasma Web)
+				if ($subOrder->type == 'normal') { //Direct fire - current position
+					$shotPos = $affectedShip->getHexPos();
+				} else if ($subOrder->type == 'ballistic') { //Ballistic - position at moment of launch
+					$movement = $affectedShip->getLastTurnMovement($subOrder->turn);
+					if ($movement == null) continue;
+					$shotPos = $movement->position;
+				} else {
+					continue; //other order types (prefiring etc.) are not affected
+				}
+
+				if ($shotPos->q != $targetHex->q || $shotPos->r != $targetHex->r) continue; //not fired from Chaff hex
+
+				//uninterceptable are affected all right, just those that outright cannot be intercepted - like ramming or mass driver - will not be affected
+				$subWeapon = $affectedShip->getSystemById($subOrder->weaponid);
+				if ($subWeapon->doNotIntercept != true) {
+					//apply interception! Note that this weapon is technically not marked as firing defensively - it is marked as firing offensively though! (already)
+					//like firing.php addToInterceptionTotal
+					$subOrder->totalIntercept += $this->getInterceptionMod($gamedata, $subOrder);
+					$subOrder->numInterceptors++;
+				}
+			}
+		}
+	}//endof function calculateHitBase
+	   
+	
+	public function fire($gamedata, $fireOrder)
+	{ //sadly here it really has to be completely redefined... or at least I see no option to avoid this
+
+
+	return; //Don't animate Chaff fire - interception is already applied in calculateHitBase(). Same approach as Plasma Web Defensive mode.
+
+		$this->changeFiringMode($fireOrder->firingMode);//changing firing mode may cause other changes, too!
+		$shooter = $gamedata->getShipById($fireOrder->shooterid);
+		/** @var MovementOrder $movement */
+		$movement = $shooter->getLastTurnMovement($fireOrder->turn);
+		$posLaunch = $movement->position;//at moment of launch!!!		
+		$rolled = Dice::d(100);
+		$fireOrder->rolled = $rolled; ///and auto-hit ;)
+		$fireOrder->shotshit++;
+		$fireOrder->pubnotes .= "Interception applied to all weapons fired or launched from target hex at Chaff-launching ship. "; //just information for player, actual applying was done in calculateHitBase method
+
+		$fireOrder->rolled = max(1, $fireOrder->rolled);//Marks that fire order has been handled, just in case it wasn't marked yet!
+		TacGamedata::$lastFiringResolutionNo++;    //note for further shots
+		$fireOrder->resolutionOrder = TacGamedata::$lastFiringResolutionNo;//mark order in which firing was handled!
+	} //endof function fire
+	
+	public function stripForJson() {
+		$strippedSystem = parent::stripForJson();
+		$strippedSystem->autoHit = $this->autoHit;
+		$strippedSystem->noProjectile = $this->noProjectile;
+		return $strippedSystem;
+	}
+
+        public function getDamage($fireOrder){
+            return 0; //this weapon does no damage, in case it actually hits something!
+        }
+        public function setMinDamage(){     $this->minDamage = 0;      }
+        public function setMaxDamage(){     $this->maxDamage = 0;      }
+		
+}//endof NewChaff
+
+
+
+
+
+
 /*Chaff Launcher
 intercepts all weapon fire (directed at self) from HEX (including uninterceptable weapons).
 Done as: kind of offensive mode - player needs to pick hex to fire at. Animated as kind of EMine. 
