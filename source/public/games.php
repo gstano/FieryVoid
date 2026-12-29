@@ -131,7 +131,7 @@ $defaultGameName = ucfirst($playerName) . "'s Game";
   <h3>Get Started</h3>
   <div class="quick-links">
     <a class="qk-guide" href="./starterGuide.php" target="_blank" rel="noopener noreferrer">Starter Guide</a>
-    <a class="qk-discord" href="https://discord.gg/4jXarWusp4" target="_blank" rel="noopener noreferrer">Discord</a>
+    <a class="qk-discord" href="https://discord.gg/Q3aBYKRfed" target="_blank" rel="noopener noreferrer">Discord</a>
     <a class="qk-video" href="https://www.youtube.com/playlist?list=PLTGKagm5KkMxB8oKBiIUeoBQTRYz2z0-3" target="_blank" rel="noopener noreferrer">Video Tutorials</a>
     <a class="qk-tools" href="https://fieryvoidmogwaitools.netlify.app/" target="_blank" rel="noopener noreferrer">Tool Suite</a>
     <!--<a href="https://www.facebook.com/groups/fieryvoid" target="_blank" rel="noopener noreferrer">Facebook</a>-->

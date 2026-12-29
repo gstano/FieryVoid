@@ -92,8 +92,7 @@ if (isset($_POST["user"]) && isset($_POST["pass"]) && isset($_POST["pass2"])){
                         Secret phrase:
                         <br><span style="font-weight: normal;">
                             (If not sure, ask in our 
-                            <b><a style="color: #8bcaf2" href="https://discord.gg/Pmmdfz4NbC"><u>Discord</u></a></b> or 
-                            <b><a style="color: #8bcaf2" href="https://www.facebook.com/groups/fieryvoid"><u>Facebook</u></a></b> groups)
+                            <b><a style="color: #8bcaf2" href="https://www.facebook.com/groups/fieryvoid"><u>Facebook</u></a></b> group)
                         </span>
                         </label>
                     </td><td><input style="text-align: right; margin-bottom: 15px; margin-left: 30px;" type="text" name="secret"></td>
