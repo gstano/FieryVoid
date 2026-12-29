@@ -689,5 +689,6 @@ All trademarks and copyrights remain the property of their respective owners.
 </footer>
 
 <?php include("ladder.php"); ?>
+<?php include("notificationPopup.php"); ?>
 </body>
 </html>

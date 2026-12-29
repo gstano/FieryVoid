@@ -1,0 +1,181 @@
+/* The notification popup (client-ts/notifications.ts, on any page) and its admin page (notificationAdmin.php). */
+
+.fv-notif-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000000; /* over .confirm (999999) */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.fv-notif-popup {
+    box-sizing: border-box;
+    width: 540px;
+    max-width: 100%;
+    max-height: 100%;
+    overflow-y: auto;
+    padding: 20px;
+    background: var(--fv-well);
+    border: 2px solid var(--fv-line-scs);
+    border-radius: var(--fv-radius-modal);
+    color: var(--fv-text);
+    font-family: var(--fv-ui);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.fv-notif-popup h2 {
+    margin: 0 0 12px;
+    color: var(--fv-accent);
+    font-size: 20px;
+    overflow-wrap: anywhere;
+}
+
+.fv-notif-body {
+    margin: 0 0 16px;
+    white-space: pre-wrap; /* the admin's line breaks */
+    overflow-wrap: anywhere;
+}
+
+.fv-notif-close {
+    display: block;
+    margin-left: auto;
+    padding: 8px 24px;
+    background: var(--fv-card-hover);
+    border: 1px solid var(--fv-line-accent);
+    color: var(--fv-text-bright);
+    font: inherit;
+    cursor: pointer;
+}
+
+.fv-notif-close:hover {
+    background: var(--fv-line);
+}
+
+/* ── The admin page ── */
+
+.fv-notif-admin {
+    background: var(--fv-well);
+    color: var(--fv-text);
+    font-family: var(--fv-ui);
+}
+
+.fv-notif-admin main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+
+.fv-notif-admin a {
+    color: var(--fv-accent);
+}
+
+.fv-notif-box {
+    margin: 0 0 16px;
+    padding: 16px;
+    background: var(--fv-card);
+    border: 1px solid var(--fv-line-scs);
+}
+
+.fv-notif-box h2,
+.fv-notif-box h3 {
+    margin-top: 0;
+    overflow-wrap: anywhere;
+}
+
+.fv-notif-box label {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.fv-notif-box input[type="text"],
+.fv-notif-box input[type="date"],
+.fv-notif-box input[type="search"],
+.fv-notif-box textarea {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 4px;
+    padding: 8px;
+    background: var(--fv-well);
+    border: 1px solid var(--fv-line-scs);
+    color: var(--fv-text);
+    font: inherit;
+}
+
+.fv-notif-box fieldset {
+    margin: 0 0 12px;
+    border: 1px solid var(--fv-line-soft);
+}
+
+.fv-notif-box input[type="date"] {
+    width: auto;
+    color-scheme: dark; /* a light calendar icon */
+}
+
+.fv-notif-expired h3,
+.fv-notif-expired .fv-notif-body {
+    color: var(--fv-text-dim);
+}
+
+.fv-notif-meta {
+    color: var(--fv-text-dim);
+    font-size: 13px;
+}
+
+.fv-notif-ok {
+    color: var(--fv-accent);
+}
+
+.fv-notif-errors {
+    color: var(--fv-target-text);
+}
+
+/* The player search (client-ts/playerPicker.ts) */
+
+.fv-picker {
+    margin-bottom: 12px;
+}
+
+.fv-picker ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 8px;
+    padding: 0;
+    list-style: none;
+}
+
+.fv-picker ul:empty {
+    display: none;
+}
+
+.fv-picker li button {
+    padding: 4px 10px;
+    background: var(--fv-well);
+    border: 1px solid var(--fv-line-scs);
+    color: var(--fv-text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.fv-picker li button:hover,
+.fv-picker li button:focus-visible {
+    border-color: var(--fv-line-accent);
+}
+
+.fv-picker .fv-picker-selected button {
+    background: var(--fv-card-hover);
+    border-color: var(--fv-line-accent);
+}
+
+.fv-picker-status {
+    min-height: 1.5em;
+    margin: 0 0 8px;
+    color: var(--fv-text-dim);
+    font-size: 13px;
+}

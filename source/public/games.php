@@ -105,6 +105,10 @@ $defaultGameName = ucfirst($playerName) . "'s Game";
     <a href="chpass.php">Change password</a>
     <span>|</span>
     <a href="profile.php">Set-Up Discord Notifications</a>
+<?php if (Manager::notifications()->canManage($userid)): ?>
+    <span>|</span>
+    <a href="notificationAdmin.php">Manage pop-up notifications</a>
+<?php endif; ?>
     <a href="logout.php" class="btn btn-primary">Logout</a>
   </div>
 </header>
@@ -249,4 +253,5 @@ All trademarks and copyrights remain the property of their respective owners.
 </body>
 <?php include("ladder.php"); ?>
 <?php include("recentgames.php"); ?>
+<?php include("notificationPopup.php"); ?>
 </html>

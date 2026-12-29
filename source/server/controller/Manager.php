@@ -3206,4 +3206,12 @@ class Manager{
         return self::$dbManager->getLadderHistory($playerid);
     }
 
+    // --- Pop-up notifications ---
+
+    public static function notifications()
+    {
+        self::initDBManager();
+        return new Notifications(self::$dbManager);
+    }
+
 }

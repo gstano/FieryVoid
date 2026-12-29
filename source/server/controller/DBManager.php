@@ -6155,5 +6155,137 @@ public function setLastTimeChatChecked($userid, $gameid)
 
         return $this->query($sql . " ORDER BY id");
     }
-}
 
+    // --- Pop-up notifications (Notifications.php; tables in db/notifications.sql) ---
+
+    // Whether the player has the access level or the named permission (player_permission), as the DB has it now.
+    public function hasAccessLevelOrPermission($playerid, $accessLevel, $permission)
+    {
+        return $this->found("SELECT p.id FROM player p WHERE p.id = " . (int)$playerid . "
+            AND (p.accesslevel = " . (int)$accessLevel . "
+                 OR EXISTS (SELECT 1 FROM player_permission pp
+                             WHERE pp.player_id = p.id AND pp.permission = '" . $this->DBEscape($permission) . "'))");
+    }
+
+    // Players (not CPU ones) whose name has the text in it, as [id => username], best first: the exact name, then names
+    // that start with it, then the rest. Names are stored through htmlspecialchars (registerPlayer), so the text is too.
+    public function searchPlayersByName($text, $limit)
+    {
+        $exact = $this->DBEscape(htmlspecialchars($text));
+        $like = $this->DBEscape(addcslashes(htmlspecialchars($text), '%_\\'));
+        return array_column($this->query(
+            "SELECT id, username FROM player WHERE is_cpu = 0 AND username LIKE '%$like%'
+              ORDER BY username = '$exact' DESC, username LIKE '$like%' DESC, username, id LIMIT " . (int)$limit), 'username', 'id');
+    }
+
+    // [id => username] of those of the ids that are players
+    public function getPlayersByIds(array $ids)
+    {
+        if (!$ids) return array();
+        return array_column($this->query(
+            "SELECT id, username FROM player WHERE id IN (" . implode(',', array_map('intval', $ids)) . ") ORDER BY username"), 'username', 'id');
+    }
+
+    // Returns the new notification's id. The notification and its list are stored together or not at all.
+    public function createNotification($header, $body, $listType, array $playerIds, $expiresOn, $createdBy)
+    {
+        return $this->withUtf8mb4(function () use ($header, $body, $listType, $playerIds, $expiresOn, $createdBy) {
+            $this->startTransaction();
+            try {
+                $this->runNotificationQuery(
+                    "INSERT INTO notification (header, body, list_type, expires_on, created_by) VALUES (?, ?, ?, ?, ?)",
+                    'ssssi', array($header, $body, $listType, $expiresOn, $createdBy));
+                $id = (int)$this->connection->insert_id;
+                foreach (array_unique($playerIds) as $playerId) {
+                    $this->runNotificationQuery(
+                        "INSERT INTO notification_player (notification_id, player_id) VALUES (?, ?)",
+                        'ii', array($id, $playerId));
+                }
+                $this->endTransaction();
+                return $id;
+            } catch (Throwable $e) {
+                $this->endTransaction(true);
+                throw $e;
+            }
+        });
+    }
+
+    // The notifications the player should see, not expired by $today (Y-m-d) and not closed, oldest first:
+    // [{id, header, body}].
+    public function getOpenNotifications($playerid, $today)
+    {
+        return $this->withUtf8mb4(function () use ($playerid, $today) {
+            return array_map(function ($row) {
+                return array('id' => (int)$row->id, 'header' => $row->header, 'body' => $row->body);
+            }, $this->query(
+                "SELECT n.id, n.header, n.body FROM notification n
+                  WHERE " . $this->notificationIsFor($playerid) . "
+                    AND n.expires_on >= '" . $this->DBEscape($today) . "'
+                    AND NOT EXISTS (SELECT 1 FROM notification_closed c
+                                     WHERE c.notification_id = n.id AND c.player_id = " . (int)$playerid . ")
+                  ORDER BY n.id"));
+        });
+    }
+
+    // False if there is no such notification for this player. Closing it twice is fine.
+    public function closeNotification($notificationId, $playerid)
+    {
+        if (!$this->found("SELECT n.id FROM notification n WHERE n.id = " . (int)$notificationId
+            . " AND " . $this->notificationIsFor($playerid))) return false;
+        $this->runNotificationQuery(
+            "INSERT IGNORE INTO notification_closed (notification_id, player_id) VALUES (?, ?)",
+            'ii', array($notificationId, $playerid));
+        return true;
+    }
+
+    // Every notification, newest first, for the admin page: with its list's names and how many players closed it.
+    public function getAllNotifications()
+    {
+        return $this->withUtf8mb4(function () {
+            $all = array();
+            foreach ($this->query(
+                "SELECT n.*, (SELECT COUNT(*) FROM notification_closed c WHERE c.notification_id = n.id) AS closed
+                   FROM notification n ORDER BY n.id DESC") as $row) {
+                $row->players = array();
+                $all[$row->id] = $row;
+            }
+            foreach ($this->query(
+                "SELECT np.notification_id, p.username FROM notification_player np
+                   JOIN player p ON p.id = np.player_id ORDER BY p.username") as $row) {
+                if (isset($all[$row->notification_id])) $all[$row->notification_id]->players[] = $row->username;
+            }
+            return array_values($all);
+        });
+    }
+
+    public function deleteNotification($notificationId)
+    {
+        $this->runNotificationQuery("DELETE FROM notification WHERE id = ?", 'i', array($notificationId));
+    }
+
+    // The condition "notification n is for this player", by its whitelist or blacklist.
+    private function notificationIsFor($playerid)
+    {
+        return "(n.list_type = 'whitelist') = EXISTS (SELECT 1 FROM notification_player np
+                  WHERE np.notification_id = n.id AND np.player_id = " . (int)$playerid . ")";
+    }
+
+    private function runNotificationQuery($sql, $types, array $params)
+    {
+        $stmt = $this->connection->prepare($sql);
+        if (!$stmt || !$stmt->bind_param($types, ...$params) || !$stmt->execute())
+            throw new Exception("DBManager:runNotificationQuery, " . $this->connection->error);
+        $stmt->close();
+    }
+
+    // The connection is utf8 (3 bytes: no emoji) for the rest of the game's tables, so it is set back afterwards.
+    private function withUtf8mb4(callable $work)
+    {
+        mysqli_set_charset($this->connection, 'utf8mb4');
+        try {
+            return $work();
+        } finally {
+            mysqli_set_charset($this->connection, 'utf8');
+        }
+    }
+}

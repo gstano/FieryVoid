@@ -2422,6 +2422,7 @@ spl_autoload_register(
                 'notaireev' => '/server/model/ships/yoluReevaluated/notaiReev.php',
                 'notali' => '/server/model/ships/yolu/notali.php',
                 'notalireev' => '/server/model/ships/yoluReevaluated/notaliReev.php',
+                'notifications' => '/server/lib/Notifications.php',
                 'novaalpha' => '/server/model/ships/EA/novaAlpha.php',
                 'novamlpa' => '/server/model/ships/EA/novaMlpa.php',
                 'novastarfury' => '/server/model/ships/EA/novaStarfury.php',
