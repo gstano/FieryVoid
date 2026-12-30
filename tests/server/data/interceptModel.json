@@ -390,7 +390,7 @@
             ]
         },
         "Water Casters d6 MakarSraeloonRefit #0": {
-            "value": 123.920797,
+            "value": 124.407862,
             "intercepts": [
                 0,
                 5,
@@ -420,7 +420,7 @@
             ]
         },
         "Water Casters d6 MakarSraeloonRefit #1": {
-            "value": 51.081609,
+            "value": 51.315965,
             "intercepts": [
                 0,
                 5,
@@ -434,7 +434,7 @@
             ]
         },
         "Water Casters d6 MakarSraeloonRefit #2": {
-            "value": 45.274995,
+            "value": 45.355895,
             "intercepts": [
                 0,
                 5,
@@ -443,7 +443,7 @@
             ]
         },
         "Water Casters d6 MakarSraeloonRefit #3": {
-            "value": 9.479415,
+            "value": 9.518742,
             "intercepts": [
                 0
             ]
@@ -541,7 +541,7 @@
             ]
         },
         "Water Casters d10 MakarSraeloonRefit #0": {
-            "value": 100.067188,
+            "value": 100.380082,
             "intercepts": [
                 0,
                 5,
@@ -566,7 +566,7 @@
             ]
         },
         "Water Casters d10 MakarSraeloonRefit #1": {
-            "value": 35.980065,
+            "value": 36.099796,
             "intercepts": [
                 0,
                 5,
@@ -578,7 +578,7 @@
             ]
         },
         "Water Casters d10 MakarSraeloonRefit #2": {
-            "value": 39.446123,
+            "value": 39.521405,
             "intercepts": [
                 0,
                 5,
@@ -587,7 +587,7 @@
             ]
         },
         "Water Casters d10 MakarSraeloonRefit #3": {
-            "value": 5.145968,
+            "value": 5.167317,
             "intercepts": [
                 0
             ]
@@ -667,7 +667,7 @@
             ]
         },
         "Water Casters d14 MakarSraeloonRefit #0": {
-            "value": 15.444487,
+            "value": 15.507074,
             "intercepts": [
                 0,
                 0,
@@ -678,14 +678,14 @@
             ]
         },
         "Water Casters d14 MakarSraeloonRefit #1": {
-            "value": 4.333447,
+            "value": 4.351425,
             "intercepts": [
                 0,
                 5
             ]
         },
         "Water Casters d14 MakarSraeloonRefit #2": {
-            "value": 9.277532,
+            "value": 9.308993,
             "intercepts": [
                 0,
                 0,
@@ -694,7 +694,7 @@
             ]
         },
         "Water Casters d14 MakarSraeloonRefit #3": {
-            "value": 1.625043,
+            "value": 1.631784,
             "intercepts": [
                 0
             ]
