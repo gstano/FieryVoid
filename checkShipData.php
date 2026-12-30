@@ -57,7 +57,7 @@
  *   variantof  $variantOf is empty, a known retirement sentinel, or the
  *              $shipClass of a real ship. Anything else hides the ship from
  *              the lobby completely - it is neither a base design nor
- *              nestable under one (gamelobby.js) - which is how a truncated
+ *              nestable under one (gamelobby.ts) - which is how a truncated
  *              sentinel silently retires a refit nobody meant to retire.
  *   hangar     declared $fighters[] fit the ship's hangar boxes. Mirrors
  *              HangarOps::populateInitialHangarUsage's own arithmetic
@@ -74,7 +74,7 @@
  *              Persisted thrust / fire / power / crit rows are keyed by these
  *              ids, so a collision misroutes real saved data.
  *   setting    every ship's faction is placed alike by the lobby's custom
- *              sub-group tests (gamelobby.js customSubgroups: Nexus,
+ *              sub-group tests (gamelobby.ts customSubgroups: Nexus,
  *              Escalation Wars, Other Universe) and by their server twin
  *              Officers::$otherSettings, which keeps the B5-only officer
  *              rules off other settings. A faction added to one list only
@@ -575,7 +575,7 @@ function hangarBudget($ship)
     return array($declared, $capacity);
 }
 
-/* The regex tests of gamelobby.js `customSubgroups` (the lobby's Nexus /
+/* The regex tests of gamelobby.ts `customSubgroups` (the lobby's Nexus /
    Escalation Wars / Other Universe sub-groups) as PCRE, keyed by sub-group
    name - read from the source text, the same extraction
    tests/replay/officersHarness.php uses. The catch-all "Babylon 5 Wars"
@@ -913,7 +913,7 @@ if (isset($active['variantof'])) {
    same patterns in two languages, so they are compared over every faction: any
    faction they disagree on is a pattern one side is missing. */
 if (isset($active['setting'])) {
-    $lobbyFile  = 'source/public/client/gamelobby.js';
+    $lobbyFile  = 'source/public/client-ts/gamelobby.ts';
     $lobbyTests = lobbySettingTests(__DIR__ . '/' . $lobbyFile);
     if (empty($lobbyTests)) {
         finding('setting', '(lobby)', $lobbyFile,
@@ -928,12 +928,12 @@ if (isset($active['setting'])) {
             $server = Officers::isOtherSetting($faction);
             if ($group !== null && !$server) {
                 finding('setting', $faction, 'source/server/model/ships/Officers.php',
-                    'the lobby files this faction under "' . $group . '" (gamelobby.js customSubgroups), but Officers::$otherSettings'
+                    'the lobby files this faction under "' . $group . '" (gamelobby.ts customSubgroups), but Officers::$otherSettings'
                     . ' does not match it, so the B5-only officer rules still treat it as Babylon 5 - add it to $otherSettings',
                     'first ship: ' . $where);
             } elseif ($group === null && $server) {
                 finding('setting', $faction, 'source/server/model/ships/Officers.php',
-                    'Officers::$otherSettings counts this faction as outside Babylon 5, but no gamelobby.js customSubgroups test'
+                    'Officers::$otherSettings counts this faction as outside Babylon 5, but no gamelobby.ts customSubgroups test'
                     . ' matches it - give the lobby the same pattern, or drop it from $otherSettings',
                     'first ship: ' . $where);
             }
