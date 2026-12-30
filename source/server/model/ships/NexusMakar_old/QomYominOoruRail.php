@@ -54,7 +54,7 @@ class QomYominOoruRail extends HeavyCombatVesselLeftRight{
 		$this->addLeftSystem(new NexusLightChargeCannon(3, 4, 1, 180, 360));
 		$this->addLeftSystem(new NexusLightChargeCannon(3, 4, 1, 180, 360));
 		$this->addLeftSystem(new NexusWaterCaster(1, 4, 1, 180, 360));
-		$this->addLeftSystem(new FighterRail(4, 3, 3, 0, 'normal'));
+		$this->addLeftSystem(new FighterRail(4, 3, 3, 0, 'light'));
 		
         $this->addRightSystem(new Thruster(3, 15, 0, 6, 4));
 		$this->addRightSystem(new EWHeavyRocketLauncher(3, 6, 2, 300, 60));
@@ -62,7 +62,7 @@ class QomYominOoruRail extends HeavyCombatVesselLeftRight{
 		$this->addRightSystem(new NexusLightChargeCannon(3, 4, 1, 0, 180));
 		$this->addRightSystem(new NexusLightChargeCannon(3, 4, 1, 0, 180));
 		$this->addRightSystem(new NexusWaterCaster(1, 4, 1, 0, 180));
- 		$this->addRightSystem(new FighterRail(4, 3, 3, 0, 'normal'));
+ 		$this->addRightSystem(new FighterRail(4, 3, 3, 0, 'light'));
        
         //0:primary, 1:front, 2:rear, 3:left, 4:right;
         $this->addLeftSystem(new Structure( 4, 48));
