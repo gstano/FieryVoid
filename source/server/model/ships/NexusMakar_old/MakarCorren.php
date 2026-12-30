@@ -11,7 +11,7 @@ class MakarCorren extends OSAT{
         $this->canvasSize = 60;
         $this->shipClass = 'Corren OSAT';
         
-        $this->isd = 1890;
+        $this->isd = 1860;
         $this->unofficial = true;
         
         $this->forwardDefense = 10;
@@ -27,8 +27,8 @@ class MakarCorren extends OSAT{
         $this->addPrimarySystem(new Reactor(3, 7, 0, 0));
         $this->addPrimarySystem(new Scanner(3, 7, 2, 4)); 
 
-        $this->addFrontSystem(new EWRangedHeavyRocketLauncher(3, 6, 2, 300, 60)); 
-        $this->addFrontSystem(new EWRangedHeavyRocketLauncher(3, 6, 2, 300, 60)); 
+        $this->addFrontSystem(new EWRangedDualRocketLauncher(4, 6, 2, 300, 60)); 
+        $this->addFrontSystem(new EWRangedDualRocketLauncher(4, 6, 2, 300, 60)); 
         $this->addFrontSystem(new NexusDefenseGun(1, 4, 1, 0, 360));
 
         $this->addAftSystem(new Thruster(3, 8, 0, 0, 2)); 
@@ -45,7 +45,7 @@ class MakarCorren extends OSAT{
 			0=> array(
 					9 => "Structure",
 					11 => "2:Thruster",
-					14 => "1:Ranged Heavy Rocket Launcher",
+					14 => "1:Ranged Dual Rocket Launcher",
 					16 => "1:Defense Gun",
 					18 => "0:Scanner",
 					20 => "0:Reactor",

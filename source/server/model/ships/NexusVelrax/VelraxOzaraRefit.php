@@ -61,7 +61,7 @@ class VelraxOzaraRefit extends MediumShip{
 		),
 
 		1=> array(
-			6 => "Thruster",
+			5 => "Thruster",
 			7 => "Ion Bolter",
 			9 => "Dual Ion Bolter",
 			11 => "Streak Interceptor",

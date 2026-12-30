@@ -4,7 +4,7 @@ class BrixadiiWarshipBase extends BaseShipNoAft{
     function __construct($id, $userid, $name,  $slot){
         parent::__construct($id, $userid, $name,  $slot);
         
-		$this->pointCost = 500;
+		$this->pointCost = 470;
 		$this->faction = "Nexus Brixadii Clans (early)";
         $this->phpclass = "BrixadiiWarshipBase";
         $this->imagePath = "img/ships/Nexus/brixadii_warship.png";

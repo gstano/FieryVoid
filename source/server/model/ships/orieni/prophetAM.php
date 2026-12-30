@@ -8,7 +8,7 @@ class ProphetAM extends BaseShip{
 		$this->faction = "Orieni Imperium";
         $this->phpclass = "ProphetAM";
         $this->imagePath = "img/ships/prophet.png";
-        $this->canvasSize = 280;
+//        $this->canvasSize = 280;
         $this->shipClass = "Prophet Command Ship";
 	    $this->isd = 2007;
         $this->limited = 33;

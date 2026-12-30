@@ -15,7 +15,7 @@ class QomYominOoruRail extends HeavyCombatVesselLeftRight{
 		$this->unofficial = true;
         $this->isd = 2053;
 
-        $this->fighters = array("normal"=>6, "light"=>6);
+        $this->fighters = array("light"=>12);
 
 	    $this->notes = '<br>Unreliable Ship:';
  	    $this->notes .= '<br> - Sluggish';
@@ -41,7 +41,7 @@ class QomYominOoruRail extends HeavyCombatVesselLeftRight{
          
         $this->addPrimarySystem(new Reactor(4, 20, 0, 4));
         $this->addPrimarySystem(new CnC(4, 12, 0, 0));
-        $this->addPrimarySystem(new Scanner(4, 16, 3, 6));
+        $this->addPrimarySystem(new ELINTScanner(4, 16, 3, 6));
 		$this->addFrontSystem(new HKControlNode(3, 12, 2, 2));
         $this->addPrimarySystem(new Engine(4, 18, 0, 6, 3));
         $this->addAftSystem(new Thruster(3, 13, 0, 6, 1));
@@ -75,7 +75,7 @@ class QomYominOoruRail extends HeavyCombatVesselLeftRight{
 					8 => "Hangar",
 					10 => "1:HK Control Node",
                     13 => "2:Thruster",
-                    15 => "Scanner",
+                    15 => "ELINT Scanner",
 					17 => "Engine",
                     19 => "Reactor",
                     20 => "C&C",

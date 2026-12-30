@@ -40,7 +40,6 @@ class MakarSraeloonRefit extends SmallStarBaseFourSections{
 		$this->addPrimarySystem(new ELINTScanner(4, 16, 5, 5));
 		$this->addPrimarySystem(new ELINTScanner(4, 16, 5, 5));
 		$this->addPrimarySystem(new Hangar(4, 6, 6));
-		$this->addPrimarySystem(new CargoBay(4, 15));
 		$this->addPrimarySystem(new CargoBay(4, 30));
 		$this->addPrimarySystem(new NexusWaterCaster(4, 4, 1, 0, 360));
 		$this->addPrimarySystem(new NexusWaterCaster(4, 4, 1, 0, 360));

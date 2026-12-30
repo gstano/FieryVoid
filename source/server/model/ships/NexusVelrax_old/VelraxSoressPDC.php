@@ -18,7 +18,7 @@ class VelraxSoressPDC extends FighterFlight{
 
         $this->forwardDefense = 9;
         $this->sideDefense = 11;
-        $this->freethrust = 5;
+        $this->freethrust = 6;
         $this->offensivebonus = 4;
         $this->jinkinglimit = 0;
         $this->turncost = 0.33;

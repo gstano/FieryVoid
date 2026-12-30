@@ -36,8 +36,8 @@ class BrixadiiTroopFrigate2057 extends MediumShip{
         $this->addPrimarySystem(new Thruster(2, 7, 0, 3, 4));
         $this->addPrimarySystem(new Thruster(2, 7, 0, 3, 4));
       
-        $this->addFrontSystem(new Thruster(3, 8, 0, 4, 1));
-        $this->addFrontSystem(new Thruster(3, 8, 0, 4, 1));
+        $this->addFrontSystem(new Thruster(3, 8, 0, 3, 1));
+        $this->addFrontSystem(new Thruster(3, 8, 0, 3, 1));
 		$this->addFrontSystem(new LightParticleBeamShip(2, 2, 1, 240, 60));
 		$this->addFrontSystem(new Quarters(2, 20));
 		$this->addFrontSystem(new LightParticleBeamShip(2, 2, 1, 300, 120));

@@ -14,7 +14,6 @@ class DalithornTroopShipRefit extends HeavyCombatVessel{
 			$this->occurence = "uncommon";
 		$this->unofficial = true;
         $this->isd = 2112;
-        $this->limited = 33;
 
 		$this->notes = "May carry assault cutters/pinnaces as common variants.";	
 

@@ -30,7 +30,7 @@ class VelraxCarythe extends HeavyCombatVesselLeftRight{
 
         $this->addPrimarySystem(new Reactor(3, 18, 0, 0));
         $this->addPrimarySystem(new CnC(3, 12, 0, 0));
-        $this->addPrimarySystem(new Scanner(3, 16, 3, 4));
+        $this->addPrimarySystem(new Scanner(3, 16, 3, 5));
         $this->addPrimarySystem(new Engine(3, 20, 0, 8, 4));
         $this->addPrimarySystem(new Hangar(2, 2, 2));
         $this->addAftSystem(new Thruster(3, 12, 0, 4, 1));
