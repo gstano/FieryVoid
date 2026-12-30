@@ -8,7 +8,7 @@ class Paragon2003AM extends BaseShip{
 		$this->faction = "Orieni Imperium";
         $this->phpclass = "Paragon2003AM";
         $this->imagePath = "img/ships/prophet.png";
-        $this->canvasSize = 280;
+//        $this->canvasSize = 280;
         $this->shipClass = "Paragon Strike Force Command Ship (2003)";
         $this->variantOf = "Prophet Command Ship";
 	    $this->isd = 2003;

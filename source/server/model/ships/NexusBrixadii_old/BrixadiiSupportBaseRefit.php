@@ -26,7 +26,7 @@ class BrixadiiSupportBaseRefit extends SmallStarBaseFourSections{
 		$this->forwardDefense = 16;
 		$this->sideDefense = 16;
 
-		$this->addPrimarySystem(new Reactor(4, 26, 0, 0));
+		$this->addPrimarySystem(new Reactor(4, 32, 0, 0));
 		$this->addPrimarySystem(new CnC(4, 20, 0, 0));
 		$this->addPrimarySystem(new Scanner(4, 20, 6, 5));
 		$this->addPrimarySystem(new Scanner(4, 20, 6, 5));
